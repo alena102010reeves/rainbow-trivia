@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>California Rainbow Girls Trivia</title>
+  <style>
+    body {
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+
+    .game-container {
+      background: #fff;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 0;
+      color: #b3126b;
+    }
+
+    .question {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+    }
+
+    .answers button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #f2f2f2;
+      transition: background 0.3s;
+    }
+
+    .answers button:hover {
+      background: #e0e0e0;
+    }
+
+    .answers button.correct {
+      background: #b6e6bd;
+    }
+
+    .answers button.wrong {
+      background: #f5b7b1;
+    }
+
+    .score {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      border-radius: 10px;
+      border: none;
+      background: #b3126b;
+      color: white;
+      cursor: pointer;
+      display: none;
+    }
+
+    .next-btn:hover {
+      background: #8e0f55;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-container">
+    <h1>🌈 Rainbow Girls Trivia</h1>
+    <div class="question" id="question">Question text</div>
+    <div class="answers" id="answers"></div>
+    <button class="next-btn" id="nextBtn">Next Question</button>
+    <div class="score" id="score">Score: 0</div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What organization sponsors the International Order of the Rainbow for Girls?",
+        answers: [
+          { text: "Order of the Eastern Star", correct: false },
+          { text: "Freemasonry", correct: true },
+          { text: "Job's Daughters", correct: false },
+          { text: "Girl Scouts USA", correct: false }
+        ]
+      },
+      {
+        question: "What age range can girls typically join Rainbow Girls in California?",
+        answers: [
+          { text: "6–10", correct: false },
+          { text: "11–20", correct: true },
+          { text: "15–25", correct: false },
+          { text: "18–30", correct: false }
+        ]
+      },
+      {
+        question: "What do the seven colors of the Rainbow symbolize?",
+        answers: [
+          { text: "Famous landmarks", correct: false },
+          { text: "Seven virtues or lessons", correct: true },
+          { text: "Seven founders", correct: false },
+          { text: "Seven states", correct: false }
+        ]
+      },
+      {
+        question: "Which value is emphasized strongly in Rainbow Girls teachings?",
+        answers: [
+          { text: "Competition", correct: false },
+          { text: "Service and leadership", correct: true },
+          { text: "Politics", correct: false },
+          { text: "Debate", correct: false }
+        ]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const answersEl = document.getElementById("answers");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreEl = document.getElementById("score");
+
+    function showQuestion() {
+      resetState();
+      const currentQuestion = questions[currentQuestionIndex];
+      questionEl.textContent = currentQuestion.question;
+
+      currentQuestion.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.textContent = answer.text;
+        button.addEventListener("click", () => selectAnswer(button, answer.correct));
+        answersEl.appendChild(button);
+      });
+    }
+
+    function resetState() {
+      nextBtn.style.display = "none";
+      answersEl.innerHTML = "";
+    }
+
+    function selectAnswer(button, correct) {
+      const buttons = answersEl.querySelectorAll("button");
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (correct) {
+        button.classList.add("correct");
+        score++;
+      } else {
+        button.classList.add("wrong");
+      }
+
+      scoreEl.textContent = `Score: ${score}`;
+      nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questions.length) {
+        showQuestion();
+      } else {
+        questionEl.textContent = "🎉 Game Over! Great job!";
+        answersEl.innerHTML = "";
+        nextBtn.style.display = "none";
+      }
+    });
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
